@@ -6,9 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 
-import wandb
 import yaml
-from autogluon.tabular import TabularPredictor
 
 from asi_project.config import get_contract, load_project_config
 
@@ -18,6 +16,8 @@ def main() -> None:
     parser.add_argument("--entity", required=True)
     parser.add_argument("--project", required=True)
     args = parser.parse_args()
+    import wandb
+    from autogluon.tabular import TabularPredictor
 
     report_path = Path("data/08_reporting/autogluon_metrics.json")
     results = json.loads(report_path.read_text(encoding="utf-8"))

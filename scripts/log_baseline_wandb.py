@@ -4,8 +4,6 @@ import json
 import subprocess
 from pathlib import Path
 
-import wandb
-
 from asi_project.config import load_project_config
 from asi_project.model import build_baseline_pipeline
 
@@ -15,6 +13,7 @@ def main() -> None:
     parser.add_argument("--entity", required=True, help="Nazwa zespolu w W&B")
     parser.add_argument("--project", required=True, help="Nazwa projektu w W&B")
     args = parser.parse_args()
+    import wandb
 
     report_path = Path("data/08_reporting/evaluation_metrics.json")
     report = json.loads(report_path.read_text(encoding="utf-8"))
