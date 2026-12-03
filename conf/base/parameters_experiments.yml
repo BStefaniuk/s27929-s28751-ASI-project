@@ -1,0 +1,9 @@
+autogluon_experiments:
+  lightgbm:
+    time_limit: 120
+    hyperparameters:
+      GBM: {}
+  catboost:
+    time_limit: 120
+    hyperparameters:
+      CAT: {}
